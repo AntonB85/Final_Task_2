@@ -1,8 +1,11 @@
 package yandex.praktikum;
 
 import lombok.AllArgsConstructor;
+import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.Random;
 
 public class TestData {
@@ -12,6 +15,7 @@ public class TestData {
     public static final String REGISTER_API = "api/auth/register";
     public static final String LOGIN_API = "api/auth/login";
     public static final String UPDATE_API = "api/auth/user";
+    public static final String ORDERS_API = "api/orders";
 
     public static final String VALID_EMAIL = "login_007@yandex.ru";
     public static final String INVALID_EMAIL = "login_000";
@@ -25,10 +29,22 @@ public class TestData {
     public static String accessToken;
     public static String refreshToken;
 
+    // Данные для заказов:
+    public static final String VALID_BUN_1 = "691577430cc94f001a65b859";
+    public static final String VALID_INGREDIENT_1 = "691577430cc94f001a65b862";
+    public static final String VALID_INGREDIENT_2 = "691577430cc94f001a65b85f";
+    public static final String VALID_INGREDIENT_3 = "691577430cc94f001a65b860";
+    public static final String INVALID_INGREDIENT = "123456";
 
+    public static final List<String> VALID_INGREDIENTS = Arrays.asList(
+            VALID_BUN_1, VALID_INGREDIENT_1, VALID_INGREDIENT_2, VALID_INGREDIENT_3
+    );
+    public static final List<String> INVALID_INGREDIENTS = Arrays.asList(
+            INVALID_INGREDIENT
+    );
 
     // Классы-модели с Lombok
-    @lombok.Data
+    @Data
     @NoArgsConstructor
     @AllArgsConstructor
     public static class RegistrationRequest {
@@ -37,7 +53,7 @@ public class TestData {
         private String name;
     }
 
-    @lombok.Data
+    @Data
     @NoArgsConstructor
     @AllArgsConstructor
     public static class AuthorizationRequest {
@@ -45,13 +61,20 @@ public class TestData {
         private String password;
     }
 
-    @lombok.Data
+    @Data
     @NoArgsConstructor
     @AllArgsConstructor
     public static class UpdateRequest {
         private String email;
         private String password;
         private String name;
+    }
+
+    @Data
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class OrderRequest {
+        private java.util.List<String> ingredients;
     }
 
     // Тест на регистрацию
@@ -95,4 +118,13 @@ public class TestData {
 
     public static final UpdateRequest UPD_NEW_NAME_REQUEST =
             new UpdateRequest(VALID_EMAIL, VALID_PASSWORD, UPD_NAME);
+
+    // Тест на создание заказа
+
+    public static final OrderRequest ORD_VALID_WITH_INGREDIENTS =
+            new OrderRequest(VALID_INGREDIENTS);
+
+    public static final OrderRequest ORD_INVALID_WITH_INGREDIENTS =
+            new OrderRequest(INVALID_INGREDIENTS);
+
 }

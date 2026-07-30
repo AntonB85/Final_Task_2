@@ -13,7 +13,7 @@ import static org.hamcrest.Matchers.*;
 @TestMethodOrder(org.junit.jupiter.api.MethodOrderer.OrderAnnotation.class)
 public class UserUpdateTest {
 
-    private final User user = new User();
+    private final NewUser user = new NewUser();
 
     @BeforeEach
     @DisplayName("Регистрация пользователя перед каждым тестом")
@@ -87,6 +87,45 @@ public class UserUpdateTest {
         verifyUpdateSuccessful(response, TestData.UPD_NEW_NAME_REQUEST);
     }
 
+    @Test
+    @Order(4)
+    @DisplayName("Обновление email без авторизации")
+    @Description("Попытка обновить email без токена авторизации должна завершиться ошибкой 401")
+    public void testUpdateUserWithEmailWithoutAuth() throws JsonProcessingException {
+
+        // Выполняем запрос на обновление данных без авторизации
+        Response response = user.updateWOAuth(TestData.UPD_NEW_LOGIN_REQUEST);
+
+        // Проверяем ошибку отсутствия авторизации
+        verifyUnauthorizedError(response);
+    }
+
+    @Test
+    @Order(5)
+    @DisplayName("Обновление password без авторизации")
+    @Description("Попытка обновить password без токена авторизации должна завершиться ошибкой 401")
+    public void testUpdateUserWithPasswordWithoutAuth() throws JsonProcessingException {
+
+        // Выполняем запрос на обновление данных без авторизации
+        Response response = user.updateWOAuth(TestData.UPD_NEW_PASSWORD_REQUEST);
+
+        // Проверяем ошибку отсутствия авторизации
+        verifyUnauthorizedError(response);
+    }
+
+    @Test
+    @Order(6)
+    @DisplayName("Обновление name без авторизации")
+    @Description("Попытка обновить name без токена авторизации должна завершиться ошибкой 401")
+    public void testUpdateUserWithNameWithoutAuth() throws JsonProcessingException {
+
+        // Выполняем запрос на обновление данных без авторизации
+        Response response = user.updateWOAuth(TestData.UPD_NEW_NAME_REQUEST);
+
+        // Проверяем ошибку отсутствия авторизации
+        verifyUnauthorizedError(response);
+    }
+
     @Step("Проверка успешного обновления и сверка данных")
     private void verifyUpdateSuccessful(Response response, TestData.UpdateRequest expected) {
         response.then()
@@ -124,7 +163,7 @@ public class UserUpdateTest {
         TestData.refreshToken = null;
     }
 
-    @Step("Проверка успешного удаления учётной записи (статус 202 и поля не пустые)")
+    @Step("Проверка успешного удаления учётной записи (статус 202 и поля)")
     private void verifySuccessfulDelete(Response response) {
         response.then()
                 // Проверяем statusCode
@@ -135,5 +174,17 @@ public class UserUpdateTest {
         // Временно
         System.out.println("Очистка тестовых данных выполнена успешно");
         System.out.println("=========================================");
+    }
+
+    @Step("Проверка ошибки отсутствия авторизации (статус 401)")
+    private void verifyUnauthorizedError(Response response) {
+        response.then()
+                // Проверяем statusCode
+                .statusCode(401);
+
+        // Временно
+        System.out.println("=== Обновление без авторизации (ошибка 401) ===");
+        System.out.println("Status Code: " + response.getStatusCode());
+        System.out.println("==================================================");
     }
 }

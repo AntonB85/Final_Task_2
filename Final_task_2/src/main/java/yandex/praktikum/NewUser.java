@@ -8,9 +8,10 @@ import io.restassured.response.Response;
 import static yandex.praktikum.TestData.*;
 import static io.restassured.RestAssured.given;
 
-public class User {
+public class NewUser {
     private final ObjectMapper objectMapper = new ObjectMapper();
 
+    // Регистрация нового пользователя
     public Response registerUser(TestData.RegistrationRequest request) throws JsonProcessingException {
         return given()
                 .contentType(ContentType.JSON)
@@ -22,6 +23,7 @@ public class User {
                 .response();
     }
 
+    // Авторизация пользователя по email и паролю
     public Response loginUser(TestData.AuthorizationRequest request) throws JsonProcessingException {
         return given()
                 .contentType(ContentType.JSON)
@@ -33,6 +35,7 @@ public class User {
                 .response();
     }
 
+    // Обновление данных пользователя с авторизацией
     public Response updateUser(TestData.UpdateRequest request) throws JsonProcessingException {
         return given()
                 .contentType(ContentType.JSON)
@@ -45,6 +48,19 @@ public class User {
                 .response();
     }
 
+    // Обновление данных пользователя без авторизации
+    public Response updateWOAuth(TestData.UpdateRequest request) throws JsonProcessingException {
+        return given()
+                .contentType(ContentType.JSON)
+                .body(objectMapper.writeValueAsString(request))
+                .when()
+                .patch(TestData.BASE_URL + UPDATE_API)
+                .then()
+                .extract()
+                .response();
+    }
+
+    // Удаление пользователя с авторизацией
     public Response deleteUser() throws JsonProcessingException {
         return given()
                 .contentType(ContentType.JSON)

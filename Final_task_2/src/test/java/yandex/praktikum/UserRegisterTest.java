@@ -14,7 +14,7 @@ import static org.hamcrest.Matchers.*;
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class UserRegisterTest {
 
-    private final User user = new User();
+    private final NewUser user = new NewUser();
 
     @Test
     @Order(1)

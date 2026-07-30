@@ -13,7 +13,7 @@ import static org.hamcrest.Matchers.*;
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class UserLoginTest {
 
-    private final User user = new User();
+    private final NewUser user = new NewUser();
 
     @BeforeEach
     @DisplayName("Регистрация пользователя перед каждым тестом")
