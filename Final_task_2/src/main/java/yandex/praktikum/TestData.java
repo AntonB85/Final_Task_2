@@ -6,7 +6,6 @@ import lombok.NoArgsConstructor;
 
 import java.util.Arrays;
 import java.util.List;
-import java.util.Random;
 
 public class TestData {
 
@@ -17,7 +16,7 @@ public class TestData {
     public static final String UPDATE_API = "api/auth/user";
     public static final String ORDERS_API = "api/orders";
 
-    public static final String VALID_EMAIL = "login_007@yandex.ru";
+    public static final String VALID_EMAIL = "login_011@yandex.ru";
     public static final String INVALID_EMAIL = "login_000";
     public static final String UPD_EMAIL = "login_new@yandex.ru";
     public static final String VALID_PASSWORD = "Password_001";

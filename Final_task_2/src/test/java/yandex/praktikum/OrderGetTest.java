@@ -9,6 +9,9 @@ import org.junit.jupiter.api.*;
 
 import static org.hamcrest.Matchers.*;
 
+import yandex.praktikum.api.NewOrder;
+import yandex.praktikum.api.NewUser;
+
 @DisplayName("Тесты получения списка заказов")
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class OrderGetTest {
@@ -111,12 +114,6 @@ public class OrderGetTest {
                 .body("orders", notNullValue())
                 .body("orders.size()", notNullValue())
                 .body("orders.size()", lessThanOrEqualTo(50));
-
-        // Временно
-        System.out.println("=== Полный список заказов успешно получен ===");
-        System.out.println("Status Code: " + response.getStatusCode());
-        System.out.println("Orders Count: " + response.jsonPath().getList("orders").size());
-        System.out.println("==================================================");
     }
 
     @Step("Проверка успешного получения списка заказов пользователя (статус 200, размер = 3)")
@@ -126,23 +123,12 @@ public class OrderGetTest {
                 .body("success", is(true))
                 .body("orders", notNullValue())
                 .body("orders.size()", is(3));
-
-        // Временно
-        System.out.println("=== Список заказов пользователя успешно получен ===");
-        System.out.println("Status Code: " + response.getStatusCode());
-        System.out.println("Orders Count: " + response.jsonPath().getList("orders").size());
-        System.out.println("=====================================================");
     }
 
     @Step("Проверка ошибки отсутствия авторизации (статус 401)")
     private void verifyUnauthorizedGetOrders(Response response) {
         response.then()
                 .statusCode(401);
-
-        // Временно
-        System.out.println("=== Получение заказов без авторизации (ошибка 401) ===");
-        System.out.println("Status Code: " + response.getStatusCode());
-        System.out.println("============================================================");
     }
 
     @AfterEach
@@ -152,8 +138,6 @@ public class OrderGetTest {
 
         // Проверяем, что токены были сохранены (значит пользователь был создан)
         if (TestData.accessToken == null || TestData.refreshToken == null) {
-            System.out.println("Очистка тестовых данных не требуется");
-            System.out.println("====================================");
             return;
         }
 
@@ -161,22 +145,12 @@ public class OrderGetTest {
         Response response = user.deleteUser();
 
         // Проверяем успешность удаления
-        verifySuccessfulDelete(response);
+        user.verifySuccessfulDelete(response);
 
         // Очищаем токены
         TestData.accessToken = null;
         TestData.refreshToken = null;
     }
 
-    @Step("Проверка успешного удаления учётной записи (статус 202)")
-    private void verifySuccessfulDelete(Response response) {
-        response.then()
-                .statusCode(202)
-                .body("success", is(true))
-                .body("message", is("User successfully removed"));
 
-        // Временно
-        System.out.println("Очистка тестовых данных выполнена успешно");
-        System.out.println("=========================================");
-    }
 }

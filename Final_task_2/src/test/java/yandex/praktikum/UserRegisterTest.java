@@ -6,9 +6,10 @@ import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import org.json.JSONObject;
 import org.junit.jupiter.api.*;
-import org.junit.jupiter.api.MethodOrderer.OrderAnnotation;
 
 import static org.hamcrest.Matchers.*;
+
+import yandex.praktikum.api.NewUser;
 
 @DisplayName("Тесты регистрации пользователей")
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
@@ -43,11 +44,6 @@ public class UserRegisterTest {
             .body("user", notNullValue())
             .body("accessToken", notNullValue())
             .body("refreshToken", notNullValue());
-
-        // Временно
-        System.out.println("=== Создание учетной записи ===");
-        System.out.println("Status Code: " + response.getStatusCode());
-        System.out.println("===============================" );
     }
 
 
@@ -76,11 +72,6 @@ public class UserRegisterTest {
         // Сохраняем токены из ответа
         TestData.accessToken = jsonObject.getString("accessToken");
         TestData.refreshToken = jsonObject.getString("refreshToken");
-
-        // Временно
-        System.out.println("=== Создание учетной записи ===");
-        System.out.println("Status Code: " + firstResponse.getStatusCode());
-        System.out.println("==========================" );
     }
 
     @Step("Проверка создания учётной записи (статус 403 и message: User already exists)")
@@ -90,11 +81,6 @@ public class UserRegisterTest {
                 .statusCode(403)
                 .body("success", is(false))
                 .body("message", is("User already exists"));
-
-        // Временно
-        System.out.println("=== Повторное создание учетной записи ===");
-        System.out.println("Status Code: " + secondResponse.getStatusCode());
-        System.out.println("===============================" );
     }
 
 
@@ -137,19 +123,11 @@ public class UserRegisterTest {
 
     @Step("Проверка создания учётной записи (статус 403 и поля не пустые)")
     private void verifyRegisterUserWOFields(Response response) {
-        String responseBody = response.asString();
-        JSONObject jsonObject = new JSONObject(responseBody);
-
         response.then()
                 // Проверяем statusCode
                 .statusCode(403)
                 .body("success", is(false))
                 .body("message", is("Email, password and name are required fields"));
-
-        // Временно
-        System.out.println("=== Создание учетной записи ===");
-        System.out.println("Status Code: " + response.getStatusCode());
-        System.out.println("===============================" );
     }
 
 
@@ -160,8 +138,6 @@ public class UserRegisterTest {
 
         // Проверяем, что токены были сохранены (значит пользователь был создан)
         if (TestData.accessToken == null || TestData.refreshToken == null) {
-            System.out.println("Очистка тестовых данных не требуется");
-            System.out.println("====================================");
             return;
         }
 
@@ -169,23 +145,12 @@ public class UserRegisterTest {
         Response response = user.deleteUser();
 
         // Проверяем успешность удаления
-        verifySuccessfulDelete(response);
+        user.verifySuccessfulDelete(response);
 
         // Очищаем токены
         TestData.accessToken = null;
         TestData.refreshToken = null;
     }
 
-    @Step("Проверка успешного удаления учётной записи (статус 202 и поля не пустые)")
-    private void verifySuccessfulDelete(Response response) {
-        response.then()
-                // Проверяем statusCode
-                .statusCode(202)
-                .body("success", is(true))
-                .body("message", is("User successfully removed"));
 
-        // Временно
-        System.out.println("Очистка тестовых данных выполнена успешно");
-        System.out.println("=========================================");
-    }
 }

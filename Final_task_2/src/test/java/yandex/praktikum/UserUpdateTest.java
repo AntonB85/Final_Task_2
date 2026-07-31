@@ -9,6 +9,8 @@ import org.junit.jupiter.api.*;
 
 import static org.hamcrest.Matchers.*;
 
+import yandex.praktikum.api.NewUser;
+
 @DisplayName("Тесты обновления пользователя")
 @TestMethodOrder(org.junit.jupiter.api.MethodOrderer.OrderAnnotation.class)
 public class UserUpdateTest {
@@ -41,11 +43,6 @@ public class UserUpdateTest {
                 .body("user", notNullValue())
                 .body("accessToken", notNullValue())
                 .body("refreshToken", notNullValue());
-
-        // Временно
-        System.out.println("=== Создание учетной записи ===");
-        System.out.println("Status Code: " + response.getStatusCode());
-        System.out.println("===============================" );
     }
 
     @Test
@@ -133,11 +130,6 @@ public class UserUpdateTest {
                 .body("success", is(true))
                 .body("user.email", is(expected.getEmail()))
                 .body("user.name", is(expected.getName()));
-
-        // Временно
-        System.out.println("=== Обновление пользователя успешно ===");
-        System.out.println("Status Code: " + response.getStatusCode());
-        System.out.println("==========================================");
     }
 
     @AfterEach
@@ -147,8 +139,6 @@ public class UserUpdateTest {
 
         // Проверяем, что токены были сохранены (значит пользователь был создан)
         if (TestData.accessToken == null || TestData.refreshToken == null) {
-            System.out.println("Очистка тестовых данных не требуется");
-            System.out.println("====================================");
             return;
         }
 
@@ -156,35 +146,19 @@ public class UserUpdateTest {
         Response response = user.deleteUser();
 
         // Проверяем успешность удаления
-        verifySuccessfulDelete(response);
+        user.verifySuccessfulDelete(response);
 
         // Очищаем токены
         TestData.accessToken = null;
         TestData.refreshToken = null;
     }
 
-    @Step("Проверка успешного удаления учётной записи (статус 202 и поля)")
-    private void verifySuccessfulDelete(Response response) {
-        response.then()
-                // Проверяем statusCode
-                .statusCode(202)
-                .body("success", is(true))
-                .body("message", is("User successfully removed"));
 
-        // Временно
-        System.out.println("Очистка тестовых данных выполнена успешно");
-        System.out.println("=========================================");
-    }
 
     @Step("Проверка ошибки отсутствия авторизации (статус 401)")
     private void verifyUnauthorizedError(Response response) {
         response.then()
                 // Проверяем statusCode
                 .statusCode(401);
-
-        // Временно
-        System.out.println("=== Обновление без авторизации (ошибка 401) ===");
-        System.out.println("Status Code: " + response.getStatusCode());
-        System.out.println("==================================================");
     }
 }

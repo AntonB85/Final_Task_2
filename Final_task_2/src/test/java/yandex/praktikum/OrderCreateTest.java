@@ -11,6 +11,9 @@ import java.util.Arrays;
 
 import static org.hamcrest.Matchers.*;
 
+import yandex.praktikum.api.NewOrder;
+import yandex.praktikum.api.NewUser;
+
 @DisplayName("Тесты создания заказа")
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class OrderCreateTest {
@@ -123,12 +126,6 @@ public class OrderCreateTest {
                 .body("success", is(true))
                 .body("name", notNullValue())
                 .body("order.number", notNullValue());
-
-        // Временно
-        System.out.println("=== Заказ успешно создан ===");
-        System.out.println("Status Code: " + response.getStatusCode());
-        System.out.println("Order Number: " + response.jsonPath().getInt("order.number"));
-        System.out.println("=============================");
     }
 
 
@@ -139,22 +136,12 @@ public class OrderCreateTest {
                 .statusCode(400)
                 .body("success", is(false))
                 .body("message", not(is("User already exists")));
-
-        // Временно
-        System.out.println("=== Создание заказа без ингредиентов ===");
-        System.out.println("Status Code: " + response.getStatusCode());
-        System.out.println("==========================================");
     }
 
     @Step("Проверка невалидного запроса с неверным хешем ингредиента (статус 400)")
     private void verify500OrderRequest(Response response) {
         response.then()
                 .statusCode(500);
-
-        // Временно
-        System.out.println("=== Создание заказа с неверным хешем ингредиента (ошибка 400) ===");
-        System.out.println("Status Code: " + response.getStatusCode());
-        System.out.println("=======================================================================");
     }
 
     @AfterEach
@@ -164,8 +151,6 @@ public class OrderCreateTest {
 
         // Проверяем, что токены были сохранены (значит пользователь был создан)
         if (TestData.accessToken == null || TestData.refreshToken == null) {
-            System.out.println("Очистка тестовых данных не требуется");
-            System.out.println("====================================");
             return;
         }
 
@@ -173,22 +158,12 @@ public class OrderCreateTest {
         Response response = user.deleteUser();
 
         // Проверяем успешность удаления
-        verifySuccessfulDelete(response);
+        user.verifySuccessfulDelete(response);
 
         // Очищаем токены
         TestData.accessToken = null;
         TestData.refreshToken = null;
     }
 
-    @Step("Проверка успешного удаления учётной записи (статус 202)")
-    private void verifySuccessfulDelete(Response response) {
-        response.then()
-                .statusCode(202)
-                .body("success", is(true))
-                .body("message", is("User successfully removed"));
 
-        // Временно
-        System.out.println("Очистка тестовых данных выполнена успешно");
-        System.out.println("=========================================");
-    }
 }

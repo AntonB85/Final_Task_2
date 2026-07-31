@@ -9,6 +9,8 @@ import org.junit.jupiter.api.*;
 
 import static org.hamcrest.Matchers.*;
 
+import yandex.praktikum.api.NewUser;
+
 @DisplayName("Тесты авторизации пользователей")
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class UserLoginTest {
@@ -41,11 +43,6 @@ public class UserLoginTest {
                 .body("user", notNullValue())
                 .body("accessToken", notNullValue())
                 .body("refreshToken", notNullValue());
-
-        // Временно
-        System.out.println("=== Создание учетной записи ===");
-        System.out.println("Status Code: " + response.getStatusCode());
-        System.out.println("===============================" );
     }
 
     @Test
@@ -68,11 +65,6 @@ public class UserLoginTest {
                 .statusCode(200)
                 .body("accessToken", notNullValue())
                 .body("refreshToken", notNullValue());
-
-        // Временно
-        System.out.println("=== Авторизация пользователя ===");
-        System.out.println("Status Code: " + response.getStatusCode());
-        System.out.println("================================");
     }
 
     @Test
@@ -94,11 +86,6 @@ public class UserLoginTest {
                 // Проверяем statusCode
                 .statusCode(401)
                 .body("user", nullValue());
-
-        // Временно
-        System.out.println("=== Авторизация с невалидным login ===");
-        System.out.println("Status Code: " + response.getStatusCode());
-        System.out.println("=======================================");
     }
 
     @Test
@@ -120,11 +107,6 @@ public class UserLoginTest {
                 // Проверяем statusCode
                 .statusCode(401)
                 .body("user", nullValue());
-
-        // Временно
-        System.out.println("=== Авторизация с невалидным password ===");
-        System.out.println("Status Code: " + response.getStatusCode());
-        System.out.println("==========================================");
     }
 
     @Test
@@ -146,11 +128,6 @@ public class UserLoginTest {
                 // Проверяем statusCode
                 .statusCode(401)
                 .body("user", nullValue());
-
-        // Временно
-        System.out.println("=== Авторизация с отсутствующим login ===");
-        System.out.println("Status Code: " + response.getStatusCode());
-        System.out.println("===========================================");
     }
 
     @Test
@@ -172,11 +149,6 @@ public class UserLoginTest {
                 // Проверяем statusCode
                 .statusCode(401)
                 .body("user", nullValue());
-
-        // Временно
-        System.out.println("=== Авторизация с отсутствующим password ===");
-        System.out.println("Status Code: " + response.getStatusCode());
-        System.out.println("============================================");
     }
 
     @AfterEach
@@ -186,8 +158,6 @@ public class UserLoginTest {
 
         // Проверяем, что токены были сохранены (значит пользователь был создан)
         if (TestData.accessToken == null || TestData.refreshToken == null) {
-            System.out.println("Очистка тестовых данных не требуется");
-            System.out.println("====================================");
             return;
         }
 
@@ -195,23 +165,12 @@ public class UserLoginTest {
         Response response = user.deleteUser();
 
         // Проверяем успешность удаления
-        verifySuccessfulDelete(response);
+        user.verifySuccessfulDelete(response);
 
         // Очищаем токены
         TestData.accessToken = null;
         TestData.refreshToken = null;
     }
 
-    @Step("Проверка успешного удаления учётной записи (статус 202 и поля не пустые)")
-    private void verifySuccessfulDelete(Response response) {
-        response.then()
-                // Проверяем statusCode
-                .statusCode(202)
-                .body("success", is(true))
-                .body("message", is("User successfully removed"));
 
-        // Временно
-        System.out.println("Очистка тестовых данных выполнена успешно");
-        System.out.println("=========================================");
-    }
 }

@@ -1,12 +1,13 @@
-package yandex.praktikum;
+package yandex.praktikum.api;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
+import yandex.praktikum.TestData;
 
-import static yandex.praktikum.TestData.*;
 import static io.restassured.RestAssured.given;
+import static org.hamcrest.Matchers.is;
 
 public class NewUser {
     private final ObjectMapper objectMapper = new ObjectMapper();
@@ -17,7 +18,7 @@ public class NewUser {
                 .contentType(ContentType.JSON)
                 .body(objectMapper.writeValueAsString(request))
                 .when()
-                .post(TestData.BASE_URL + REGISTER_API)
+                .post(TestData.BASE_URL + TestData.REGISTER_API)
                 .then()
                 .extract()
                 .response();
@@ -29,7 +30,7 @@ public class NewUser {
                 .contentType(ContentType.JSON)
                 .body(objectMapper.writeValueAsString(request))
                 .when()
-                .post(TestData.BASE_URL + LOGIN_API)
+                .post(TestData.BASE_URL + TestData.LOGIN_API)
                 .then()
                 .extract()
                 .response();
@@ -42,7 +43,7 @@ public class NewUser {
                 .header("Authorization", TestData.accessToken)
                 .body(objectMapper.writeValueAsString(request))
                 .when()
-                .patch(TestData.BASE_URL + UPDATE_API)
+                .patch(TestData.BASE_URL + TestData.UPDATE_API)
                 .then()
                 .extract()
                 .response();
@@ -54,7 +55,7 @@ public class NewUser {
                 .contentType(ContentType.JSON)
                 .body(objectMapper.writeValueAsString(request))
                 .when()
-                .patch(TestData.BASE_URL + UPDATE_API)
+                .patch(TestData.BASE_URL + TestData.UPDATE_API)
                 .then()
                 .extract()
                 .response();
@@ -67,9 +68,17 @@ public class NewUser {
                 .header("Authorization", TestData.accessToken)
                 .body("{}")
                 .when()
-                .delete(TestData.BASE_URL + UPDATE_API)
+                .delete(TestData.BASE_URL + TestData.UPDATE_API)
                 .then()
                 .extract()
                 .response();
+    }
+
+    // Проверка успешного удаления учётной записи (статус 202)
+    public void verifySuccessfulDelete(Response response) {
+        response.then()
+                .statusCode(202)
+                .body("success", is(true))
+                .body("message", is("User successfully removed"));
     }
 }

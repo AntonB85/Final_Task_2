@@ -1,13 +1,12 @@
-package yandex.praktikum;
+package yandex.praktikum.api;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
+import yandex.praktikum.TestData;
 
 import static io.restassured.RestAssured.given;
-import static yandex.praktikum.TestData.BASE_URL;
-import static yandex.praktikum.TestData.ORDERS_API;
 
 public class NewOrder {
     private final ObjectMapper objectMapper = new ObjectMapper();
@@ -19,7 +18,7 @@ public class NewOrder {
                 .header("Authorization", TestData.accessToken)
                 .body(objectMapper.writeValueAsString(request))
                 .when()
-                .post(BASE_URL + ORDERS_API)
+                .post(TestData.BASE_URL + TestData.ORDERS_API)
                 .then()
                 .extract()
                 .response();
@@ -31,7 +30,7 @@ public class NewOrder {
                 .contentType(ContentType.JSON)
                 .body(objectMapper.writeValueAsString(request))
                 .when()
-                .post(BASE_URL + ORDERS_API)
+                .post(TestData.BASE_URL + TestData.ORDERS_API)
                 .then()
                 .extract()
                 .response();
@@ -43,7 +42,7 @@ public class NewOrder {
                 .contentType(ContentType.JSON)
                 .header("Authorization", TestData.accessToken)
                 .when()
-                .get(BASE_URL + ORDERS_API + "/all")
+                .get(TestData.BASE_URL + TestData.ORDERS_API + "/all")
                 .then()
                 .extract()
                 .response();
@@ -54,7 +53,7 @@ public class NewOrder {
         return given()
                 .contentType(ContentType.JSON)
                 .when()
-                .get(BASE_URL + ORDERS_API + "/all")
+                .get(TestData.BASE_URL + TestData.ORDERS_API + "/all")
                 .then()
                 .extract()
                 .response();
@@ -66,7 +65,7 @@ public class NewOrder {
                 .contentType(ContentType.JSON)
                 .header("Authorization", TestData.accessToken)
                 .when()
-                .get(BASE_URL + ORDERS_API)
+                .get(TestData.BASE_URL + TestData.ORDERS_API)
                 .then()
                 .extract()
                 .response();
@@ -77,7 +76,7 @@ public class NewOrder {
         return given()
                 .contentType(ContentType.JSON)
                 .when()
-                .get(BASE_URL + ORDERS_API)
+                .get(TestData.BASE_URL + TestData.ORDERS_API)
                 .then()
                 .extract()
                 .response();
